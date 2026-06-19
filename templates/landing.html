@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Movie Date Invitation 🎀{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+  <div class="landing-card fade-in">
+
+    <div class="bow-ribbon">🎀</div>
+    <p class="landing-from">a little something from your someone...</p>
+
+    <h1 class="landing-title">
+      Hey <span class="nickname" id="nickname">there</span>...
+    </h1>
+
+    <p class="landing-subtitle">
+      Will you go on a <span class="highlight">movie date</span> with me? 🎬
+    </p>
+
+    <div class="polaroid-wrap">
+      <div class="polaroid">
+        <div class="polaroid-inner">🍿🎬🩷</div>
+        <p class="polaroid-caption">us, soon hopefully</p>
+      </div>
+    </div>
+
+    <div class="btn-group" id="btnGroup">
+      <a href="/venue" class="btn btn-yes">Yes, obviously! 💖</a>
+      <button class="btn btn-no" id="noBtn" onclick="runAway(this)">No 🙈</button>
+    </div>
+
+    <p class="no-counter-msg" id="noMsg"></p>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+{% endblock %}

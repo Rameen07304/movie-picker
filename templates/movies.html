@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Pick a Movie 🎬{% endblock %}
+
+{% block content %}
+<div class="movies-page">
+
+  <div class="fade-in">
+    {% if venue == "home" %}
+      <p class="page-eyebrow">cozy home movie date 🛋️</p>
+      <h1 class="page-title">What should we watch?</h1>
+      <p class="page-sub">Pick your preference 🍿</p>
+    {% else %}
+      <p class="page-eyebrow">cinema experience 🎭</p>
+      <h1 class="page-title">What's catching our eye?</h1>
+      <p class="page-sub">Big screen, big choices 🎬</p>
+    {% endif %}
+  </div>
+
+  <div class="movie-grid fade-in-delay">
+    {% for movie in movies %}
+    <a href="/movie/{{ movie.id }}" class="movie-card" style="--accent: {{ movie.accent }}">
+    <div class="movie-poster-wrap">
+  <img
+    src="{{ url_for('static', filename='images/posters/' + movie.poster) }}"
+    alt="{{ movie.title }}"
+    class="movie-poster"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+  />
+  <div class="poster-placeholder" style="display:none;">
+    {{ movie.title }}
+  </div>
+  <div class="movie-poster-overlay"></div>
+</div>
+      <div class="movie-info">
+        <div class="movie-genres">
+          {% for g in movie.genre %}
+            <span class="genre-tag">{{ g }}</span>
+          {% endfor %}
+        </div>
+        <h3 class="movie-title">{{ movie.title }}</h3>
+        <p class="movie-duration">⏱ {{ movie.duration }}</p>
+        {% if movie.releasing is defined and movie.releasing %}
+          <p class="movie-releasing">🗓 {{ movie.releasing }}</p>
+        {% endif %}
+        <div class="movie-cta">See details →</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="back-link fade-in-delay">
+    <a href="/venue">← Change venue</a>
+  </div>
+
+</div>
+{% endblock %}

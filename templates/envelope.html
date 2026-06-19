@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}You've got mail 💌{% endblock %}
+
+{% block content %}
+<div class="envelope-page" id="envelopePage">
+
+  <!-- STAGE 1: Envelope -->
+  <div class="env-wrapper" id="envWrapper">
+
+    <p class="env-eyebrow fade-in">something arrived for you 🤫</p>
+
+    <div class="envelope" id="envelope">
+
+      <div class="env-body">
+        <div class="env-bottom-left"></div>
+        <div class="env-bottom-right"></div>
+        <div class="env-center-fold"></div>
+      </div>
+
+      <div class="env-flap" id="envFlap">
+        <div class="env-flap-inner"></div>
+      </div>
+
+      <div class="wax-seal" id="waxSeal" onclick="openEnvelope()">
+        <div class="wax-seal-inner">
+          <span class="wax-letter">R</span>
+        </div>
+        <div class="seal-pulse"></div>
+        <div class="seal-hint">tap to open 🌸</div>
+      </div>
+
+      <div class="letter-peek" id="letterPeek"></div>
+
+    </div>
+
+  </div>
+
+  <!-- STAGE 2: Letter -->
+  <div class="letter-page" id="letterPage">
+
+    <div class="letter-paper" id="letterPaper">
+      <div class="letter-lines"></div>
+      <div class="letter-content">
+  <p class="letter-date"    id="lt0"></p>
+  <p class="letter-greeting" id="lt1"></p>
+  <p class="letter-body"    id="lt2"></p>
+  <p class="letter-body"    id="lt3"></p>
+  <p class="letter-body"    id="lt4"></p>
+  <p class="letter-body"    id="lt5"></p>
+  <p class="letter-sign"    id="lt6"></p>
+  <p class="letter-name"    id="lt7"></p>
+</div>
+    </div>
+
+    <a href="/invite" class="btn-open-invite" id="openInviteBtn">
+      Open the invite 💌
+    </a>
+
+  </div>
+
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/envelope.js') }}"></script>
+{% endblock %}

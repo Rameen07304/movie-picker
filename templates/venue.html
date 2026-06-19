@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Where Should We Watch? 🍿{% endblock %}
+
+{% block content %}
+<div class="venue-page">
+
+  <div class="fade-in">
+    <p class="page-eyebrow">yay you said yes!! 🎉</p>
+<h1 class="page-title">Where should we watch?</h1>
+<p class="page-sub">Pick the vibe for the movie </p>
+  </div>
+
+  <div class="venue-cards fade-in-delay">
+
+    <a href="/movies/home" class="venue-card" id="homeCard">
+      <div class="venue-emoji">
+  <img src="{{ url_for('static', filename='images/misc/home-icon.svg') }}" alt="Home" class="venue-icon-img">
+</div>
+      <h2 class="venue-name">Cozy Home movie date</h2>
+      <p class="venue-desc">
+        laptop, snacks, tictoks.<br>
+        Just us and the vibes ✨
+      </p>
+      <div class="venue-tags">
+        <span class="tag">Comfy</span>
+        <span class="tag">Chill</span>
+        <span class="tag">Snacks++</span>
+      </div>
+      <div class="venue-arrow">→</div>
+    </a>
+
+    <div class="venue-or">or</div>
+
+    <a href="/movies/cinema" class="venue-card" id="cinemaCard">
+      
+      <div class="venue-emoji">
+  <img src="{{ url_for('static', filename='images/misc/cinema-icon.svg') }}" alt="Cinema" class="venue-icon-img">
+</div>
+      <h2 class="venue-name">Cinema Experience</h2>
+      <p class="venue-desc">
+        Big screen, big feelings, popcorn spills.<br>
+        The full movie date experience 🎬
+      </p>
+      <div class="venue-tags">
+        <span class="tag">Cinematic</span>
+        <span class="tag">Extra</span>
+        <span class="tag">Iconic</span>
+      </div>
+      <div class="venue-arrow">→</div>
+    </a>
+
+  </div>
+
+</div>
+{% endblock %}

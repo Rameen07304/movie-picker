@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} 🎬{% endblock %}
+
+{% block extra_head %}
+{% endblock %}
+
+{% block content %}
+<div class="detail-page" style="--movie-accent: {{ movie.accent }};">
+
+  <div class="detail-bg"></div>
+  <div class="detail-overlay"></div>
+
+  <div class="detail-card fade-in">
+
+   
+ <div class="detail-poster-col">
+  <img
+    src="{{ url_for('static', filename='images/posters/' + movie.poster) }}"
+    alt="{{ movie.title }}"
+    class="detail-poster-img"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+  />
+  <div class="poster-placeholder" style="display:none; width:100%; aspect-ratio:2/3; border-radius:16px;">
+    {{ movie.title }}
+  </div>
+</div>
+    <div class="detail-info-col">
+
+      <div class="detail-genres">
+        {% for g in movie.genre %}
+          <span class="genre-tag">{{ g }}</span>
+        {% endfor %}
+      </div>
+
+      <h1 class="detail-title">{{ movie.title }}</h1>
+
+      <div class="detail-meta">
+        <span>⏱ {{ movie.duration }}</span>
+        {% if movie.releasing is defined and movie.releasing %}
+          <span>🗓 {{ movie.releasing }}</span>
+        {% endif %}
+      </div>
+
+      <p class="detail-description">{{ movie.description }}</p>
+
+      <div class="detail-btns">
+        <a href="{{ movie.trailer }}" target="_blank" class="btn-detail btn-trailer">
+          Watch Trailer 🎬
+        </a>
+        <button class="btn-detail btn-pick shimmer-btn" id="pickBtn" onclick="pickThis()">
+          Pick This One 💕
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="back-link back-link-detail">
+    <a href="javascript:history.back()">← Go back</a>
+  </div>
+
+  <!-- ============ CONFIRMATION OVERLAY ============ -->
+  <div class="date-confirm" id="dateConfirm">
+    <div class="petal-shower" id="petalShower"></div>
+
+    <!-- STEP 1: pick date & time (original card style) -->
+    <div class="date-confirm-card" id="stepPick">
+
+      <div class="date-confirm-heart">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" class="heart-svg">
+          <defs>
+            <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ff85a1"/>
+              <stop offset="100%" stop-color="#ff4d8d"/>
+            </radialGradient>
+          </defs>
+          <path d="M50 85 C50 85 10 55 10 30 C10 16 20 8 32 8 C40 8 47 13 50 18 C53 13 60 8 68 8 C80 8 90 16 90 30 C90 55 50 85 50 85Z"
+                fill="url(#hg)" stroke="#ff4d8d" stroke-width="1.5"/>
+          <ellipse cx="36" cy="24" rx="8" ry="5" fill="rgba(255,255,255,0.35)" transform="rotate(-30 36 24)"/>
+        </svg>
+      </div>
+
+      <h2 class="step-heading">It's a date!! 🩷</h2>
+      <p class="step-sub">When are you free? 🌸</p>
+
+      <!-- Date picker -->
+      <div class="picker-section">
+        <label class="picker-label">📅 Pick a date</label>
+        <input type="date" id="datePicker" class="cute-date-input" />
+      </div>
+
+      <!-- Time slot buttons -->
+      <div class="picker-section">
+        <label class="picker-label">🕐 What time works?</label>
+        <div class="time-slots" id="timeSlots">
+          <button class="time-slot" onclick="selectSlot(this, 'Morning 🌅')">Morning 🌅</button>
+          <button class="time-slot" onclick="selectSlot(this, 'Afternoon ☀️')">Afternoon ☀️</button>
+          <button class="time-slot" onclick="selectSlot(this, 'Evening 🌆')">Evening 🌆</button>
+          <button class="time-slot" onclick="selectSlot(this, 'Night 🌙')">Night 🌙</button>
+        </div>
+      </div>
+
+      <!-- Optional exact time (slides in after slot picked) -->
+      <div class="picker-section exact-time-wrap" id="exactTimeWrap" style="display:none;">
+        <label class="picker-label">⏰ Exact time? <span class="optional">(optional)</span></label>
+        <input type="time" id="exactTime" class="cute-date-input" />
+      </div>
+
+      <button class="btn-confirm-date" id="confirmDateBtn" onclick="confirmDate()" disabled>
+        Set the date 
+      </button>
+
+    </div>
+
+    <!-- STEP 2: final confirmation (original card style) -->
+    <div class="date-confirm-card" id="stepFinal" style="display:none;">
+
+      <div class="date-confirm-heart">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" class="heart-svg">
+          <defs>
+            <radialGradient id="hg2" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ff85a1"/>
+              <stop offset="100%" stop-color="#ff4d8d"/>
+            </radialGradient>
+          </defs>
+          <path d="M50 85 C50 85 10 55 10 30 C10 16 20 8 32 8 C40 8 47 13 50 18 C53 13 60 8 68 8 C80 8 90 16 90 30 C90 55 50 85 50 85Z"
+                fill="url(#hg2)" stroke="#ff4d8d" stroke-width="1.5"/>
+          <ellipse cx="36" cy="24" rx="8" ry="5" fill="rgba(255,255,255,0.35)" transform="rotate(-30 36 24)"/>
+        </svg>
+      </div>
+
+      <h2 class="date-heading" id="dateText"></h2>
+      <p class="date-movie-name">{{ movie.title }}</p>
+
+      <div class="final-details" id="finalDetails"></div>
+
+      <div class="date-divider">🌸 ✨ 🌸</div>
+      <p class="date-confirm-sig">— name🎀</p>
+
+      <div class="final-btns">
+        <button class="btn-cal" id="calBtn" onclick="saveToCalendar()">
+          📅 Save to Calendar
+        </button>
+        <button class="btn-cal btn-cal-secondary" onclick="closeFinal()">
+          Yay!! 🩷
+        </button>
+      </div>
+
+      <!-- hidden Formspree status -->
+      <p class="form-status" id="formStatus"></p>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const MOVIE_TITLE   = "{{ movie.title }}";
+  const FORMSPREE_URL = "{{ formspree }}";
+</script>
+<script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+{% endblock %}
